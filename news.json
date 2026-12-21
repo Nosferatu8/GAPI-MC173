@@ -1,5 +1,14 @@
 {
   "news": [
+     {
+      "id": 2,
+      "title": "#Hotfix 1 - Missing Sounds&Launcher Update",
+      "date": "2026-12-21",
+      "author": "Nosferatu8",
+      "content": "Added missing sound and music files to the client, along with additional fixes to the launcher and mod editor.",
+      "image": null,
+      "link": null
+    },
     {
       "id": 1,
       "title": "Welcome to Golden Age API!",
