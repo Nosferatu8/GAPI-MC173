@@ -1,0 +1,13 @@
+{
+  "news": [
+    {
+      "id": 1,
+      "title": "Welcome to Golden Age API!",
+      "date": "2026-12-21",
+      "author": "Nosferatu8",
+      "content": "Golden Age API is a new modding ecosystem built for Minecraft Beta 1.7.3. The official GAPI Launcher and automatic update system are currently in development.",
+      "image": null,
+      "link": null
+    }
+  ]
+}
