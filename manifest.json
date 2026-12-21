@@ -32,6 +32,26 @@
     "gapi-backpack": {
       "name": "GAPI_Backpack",
       "versions": []
+    },
+    "gapi-resources": {
+      "name": "GAPI Audio Resources",
+      "type": "resources",
+      "required": false,
+      "versions": [
+        {
+          "version": "1.0.0",
+          "downloadUrl": "https://raw.githubusercontent.com/Nosferatu8/GAPI-MC173/main/updates/gapi-resources-1.0.0.zip",
+          "fileSize": 162,
+          "sha256": "0059be4432f1c61bb10b4f94bba375e37fad683bd40390282868c6542f185823",
+          "compatibility": {
+            "minecraftVersion": "b1.7.3",
+            "javaVersion": "8"
+          },
+          "dependencies": [],
+          "releaseDate": "2026-12-21T14:07:14.658Z",
+          "changelog": "Fix missing music and sound when GAPI uses its separate data directory. This signed update restores audio from the locally available Beta 1.7.3 resources directory without distributing Minecraft audio assets. Existing resources are preserved."
+        }
+      ]
     }
   },
   "versionEntrySchema": {
@@ -116,5 +136,6 @@
       }
     },
     "additionalProperties": false
-  }
+  },
+  "sequence": 1
 }
