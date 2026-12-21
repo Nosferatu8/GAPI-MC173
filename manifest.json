@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "components": {
+    "gapi-client": {
+      "name": "GAPI Client",
+      "versions": []
+    },
+    "gapi-server": {
+      "name": "GAPI Server",
+      "versions": []
+    },
+    "gapi-mod-maker": {
+      "name": "GAPI Mod Maker",
+      "versions": []
+    },
+    "gapi-launcher": {
+      "name": "GAPI Launcher",
+      "versions": []
+    },
+    "beta-plus": {
+      "name": "Beta+",
+      "versions": []
+    },
+    "gapi-aether": {
+      "name": "GAPI_Aether",
+      "versions": []
+    },
+    "gapi-balkons-weapon-mod": {
+      "name": "GAPI_BalkonsWeaponMod",
+      "versions": []
+    },
+    "gapi-backpack": {
+      "name": "GAPI_Backpack",
+      "versions": []
+    }
+  },
+  "versionEntrySchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+      "version",
+      "downloadUrl",
+      "fileSize",
+      "sha256",
+      "compatibility",
+      "dependencies",
+      "releaseDate",
+      "changelog"
+    ],
+    "properties": {
+      "version": {
+        "type": "string",
+        "minLength": 1
+      },
+      "downloadUrl": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https://"
+      },
+      "fileSize": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "File size in bytes."
+      },
+      "sha256": {
+        "type": "string",
+        "pattern": "^[a-fA-F0-9]{64}$"
+      },
+      "compatibility": {
+        "type": "object",
+        "description": "Compatibility requirements for this release. An empty object indicates no declared requirements.",
+        "properties": {
+          "minecraftVersion": {
+            "type": "string"
+          },
+          "javaVersion": {
+            "type": "string"
+          },
+          "platforms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      },
+      "dependencies": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "componentId",
+            "versionRange"
+          ],
+          "properties": {
+            "componentId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "versionRange": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "releaseDate": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "changelog": {
+        "type": "string",
+        "description": "Inline changelog text or a path or HTTPS URL to the changelog."
+      }
+    },
+    "additionalProperties": false
+  }
+}
