@@ -1,0 +1,28 @@
+name: Publish GAPI client
+
+on:
+  push:
+    branches: [main]
+    paths: [gapi-client.jar]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish client and launcher
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view gapi-1.0 >/dev/null 2>&1; then
+            tag="gapi-1.0.${GITHUB_RUN_NUMBER}"
+          else
+            tag="gapi-1.0"
+          fi
+          gh release create "$tag" gapi-client.jar 'GAPI Launcher.exe' \
+            --title "GAPI ${tag#gapi-}" \
+            --notes 'GAPI client package.' \
+            --latest
